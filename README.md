@@ -14,7 +14,7 @@ This repository contains the implementation and experimental artifacts for the p
 
 Published at the 38th IEEE International Conference on Tools with Artificial Intelligence (ICTAI 2026).
 
-The source code, configuration details, experimental scripts, and additional materials live in this repository. All files larger than 10 MB (trained models and large datasets) are hosted in a companion repository on Linköping University’s GitLab, tracked with Git LFS:
+The source code, configuration details, experimental scripts, and additional materials live in this repository. All code is provided as Jupyter notebooks, allowing you to run the experiments and interact with the execution directly. Files larger than 10 MB (trained models and large datasets) are hosted in a companion repository on Linköping University’s GitLab, tracked with Git LFS:
 
 | Repository | Contents |
 | --- | --- |
@@ -31,6 +31,8 @@ git clone https://github.com/valencycol/goose.git
 git lfs install
 git clone https://gitlab.liu.se/valco79/goose-models.git
 ```
+
+
 
 ### Additional metrics
 
