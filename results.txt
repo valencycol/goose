@@ -1,0 +1,152 @@
+One Class SVM Parameters
+
+ocsvm_grid = ParameterGrid({
+    "kernel": ["rbf"],
+    "nu": [0.01, 0.05, 0.10, 0.15, 0.20],
+    "gamma": ["scale", "auto", 0.01, 0.1],
+})
+
+Isolation Forest Parameters
+
+isolationforest_grid = ParameterGrid({
+    "n_estimators": [100, 200, 400],
+    "max_samples": [256, 1024, "auto"],
+    "contamination": sorted({0.01, 0.05, 0.10, 0.15, 0.20}),
+    "max_features": [0.5, 1.0],
+})
+
+Local Outlier Factor Parameters
+
+lof_grid = ParameterGrid({
+    "n_neighbors": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50],
+    "contamination": sorted({0.01, 0.05, 0.10, 0.15, 0.20}),
+    "metric": ["euclidean", "manhattan"],
+})
+
+KNN Parameters
+
+knn_param_grid = {
+    "n_neighbors": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50],
+    "weights": ["uniform", "distance"],
+    "metric": ["euclidean", "manhattan"],
+}
+
+-------------------------------------------
+
+CIC-IDS-2017
+
+Catboost (trees: 100, depth: 7)
+XGBoost (trees: 100, depth: 7)
+LightGBM (trees: 50, depth: 7)
+AdaBoost (trees: 100, depth: 5)
+
+Poisoned Class(es): FTP-Patator, SSH-Patator
+Poisoning Rate: 1.91%
+
+Baselines:
+
+Isolation Forest (TPR: 0.9685, FPR: 0.1702)
+K-Nearest Neighbours (TPR: 0.0157, FPR: 0.0010)
+Local Outlier Factor (TPR: 0.1417, FPR: 0.0066)
+One Class SVM (TPR: 0.6929, FPR: 0.1758)
+Cleanlab
+    - Catboost (TPR: 0.0079, FPR: 0.0002)
+    - XGBoost (TPR: 0.0079, FPR: 0.0002)
+    - LightGBM (TPR: 0.0079, FPR: 0.0003)
+    - AdaBoost (TPR: 0.0000, FPR: 0.0000)
+Goose
+    - Catboost (TPR: 1.0000, FPR: 0.0049), Threshold: -8.656250
+    - XGBoost (TPR: 1.0000, FPR: 0.0049), Threshold: -8.656250
+    - LightGBM (TPR: 1.0000, FPR: 0.0049), Threshold: -8.656250
+    - AdaBoost (TPR: 1.0000, FPR: 0.0049), Threshold: -8.656250
+
+-------------------------------------------
+
+-------------------------------------------
+CIC-UNSW-NB15-2024
+
+Catboost (trees: 100, depth: 7)
+XGBoost (trees: 100, depth: 7)
+LightGBM (trees: 50, depth: 7)
+AdaBoost (trees: 100, depth: 5)
+
+Poisoned Class(es): DoS
+Poisoning Rate: 7.81%
+
+Baselines:
+
+Isolation Forest (TPR: 0.7538, FPR: 0.0205)
+K-Nearest Neighbours (TPR: 0.0060, FPR: 0.0000)
+Local Outlier Factor (TPR: 0.3992, FPR: 0.0517)
+One Class SVM (TPR: 0.7120, FPR: 0.0242)
+Cleanlab
+    - Catboost (TPR: 0.0635, FPR: 0.0013)
+    - XGBoost (TPR: 0.0726, FPR: 0.0015)
+    - LightGBM (TPR: 0.0572, FPR: 0.0002)
+    - AdaBoost (TPR: 0.0042, FPR: 0.0002)
+Goose
+    - Catboost (TPR: 1.0000, FPR: 0.0002), Threshold: -20.062500
+    - XGBoost (TPR: 1.0000, FPR: 0.0002), Threshold: -20.062500
+    - LightGBM (TPR: 1.0000, FPR: 0.0002), Threshold: -20.062500
+    - AdaBoost (TPR: 1.0000, FPR: 0.0002), Threshold: -20.062500
+
+-------------------------------------------
+
+-------------------------------------------
+CIC-IoMT-2024
+
+Catboost (trees: 120, depth: 7)
+XGBoost (trees: 200, depth: 7)
+LightGBM (trees: 150, depth: 10)
+AdaBoost (trees: 20, depth: 5)
+
+Poisoned Class(es): DDoS ICMP Flood, DDoS UDP Flood
+Poisoning Rate: 7.14%
+
+Baselines:
+
+Isolation Forest (TPR: 0.4018, FPR: 0.0545)
+K-Nearest Neighbours (TPR: 0.3161, FPR: 0.0096)
+Local Outlier Factor (TPR: 0.4588, FPR: 0.1377)
+One Class SVM (TPR: 0.5324, FPR: 0.0876)
+Cleanlab
+    - Catboost (TPR: 0.2470, FPR: 0.0293)
+    - XGBoost (TPR: 0.1932, FPR: 0.0258)
+    - LightGBM (TPR: 0.1383, FPR: 0.0124)
+    - AdaBoost (TPR: 0.1548, FPR: 0.0129)
+Goose
+    - Catboost (TPR: 0.9857, FPR: 0.0071), Threshold: -9.156250
+    - XGBoost (TPR: 0.9901, FPR: 0.0047), Threshold: -7.871158
+    - LightGBM (TPR: 0.9890, FPR: 0.0037), Threshold: -7.906250
+    - AdaBoost (TPR: 0.9890, FPR: 0.0037), Threshold: -7.906250
+
+-------------------------------------------
+
+-------------------------------------------
+CIC-IIoT-Datasense-2025
+
+Catboost (trees: 70, depth: 5)
+XGBoost (trees: 50, depth: 5)
+LightGBM (trees: 50, depth: 5)
+AdaBoost (trees: 20, depth: 5)
+
+Poisoned Class(es): Recon
+Poisoning Rate: 14.20%
+
+Baselines:
+Isolation Forest (TPR: 0.5244, FPR: 0.0819)
+K-Nearest Neighbours (TPR: 0.0138, FPR: 0.0461)
+Local Outlier Factor (TPR: 0.3483, FPR: 0.1134)
+One Class SVM (TPR: 0.3046, FPR: 0.1647)
+Cleanlab
+    - Catboost (TPR: 0.0020, FPR: 0.0013)
+    - XGBoost (TPR: 0.0018, FPR: 0.0007)
+    - LightGBM (TPR: 0.0080, FPR: 0.0017)
+    - AdaBoost (TPR: 0.0004, FPR: 0.0002)
+Goose
+    - Catboost (TPR: 0.9962, FPR: 0.0024), Threshold: -3.093750
+    - XGBoost (TPR: 0.9996, FPR: 0.0031), Threshold: -1.365234
+    - LightGBM (TPR: 0.9996, FPR: 0.0037), Threshold: -1.365234
+    - AdaBoost (TPR: 0.9991, FPR: 0.0009), Threshold: -1.688477
+
+-------------------------------------------
